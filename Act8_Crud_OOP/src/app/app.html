@@ -1,0 +1,63 @@
+<div *ngIf="view === 'manage' && isLogin" class="um-manage-wrap">
+  <div class="um-manage-top">
+    <button type="button" (click)="logout()">Logout</button>
+  </div>
+
+  <ng-container *ngComponentOutlet="userManagementCmp"></ng-container>
+</div>
+
+<div *ngIf="view === 'auth' && isLogin" class="page">
+  <section class="hero">
+    <div class="hero-overlay">
+      <p class="tagline">SurfCamp • Dulag, Leyte</p>
+      <h1>Catch the Next Wave</h1>
+      <h2>Cher's Surf Sessions</h2>
+      <p class="hero-text">
+        Sun-soaked days, sea breeze, and smarter logins.
+        Sign in or register to ride the academic swells with style.
+      </p>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="card">
+      <h3 *ngIf="isLogin">Student Login</h3>
+      <div *ngIf="isLogin">
+        <form [formGroup]="loginForm">
+          <div class="input-group">
+            <label>Username / Email</label>
+            <input formControlName="username" type="text" placeholder="Enter username/email" />
+            <p class="error" *ngIf="submittedLogin && loginForm.get('username')?.invalid">
+              <span *ngIf="loginForm.get('username')?.errors?.['required']">Username/email is required.</span>
+              <span *ngIf="loginForm.get('username')?.errors?.['usernameOrEmail']">Enter a valid email or username.</span>
+            </p>
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <input formControlName="password" type="password" placeholder="Enter password" />
+            <p class="error" *ngIf="submittedLogin && loginForm.get('password')?.invalid">
+              <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required.</span>
+              <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 5 characters.</span>
+              <span *ngIf="loginForm.get('password')?.errors?.['maxlength']">Password cannot exceed 8 characters.</span>
+            </p>
+          </div>
+        </form>
+
+        <button type="button" (click)="validateLogin()">Sign In</button>
+
+        <p class="switch">
+          No account?
+          <button type="button" class="switch-link" (click)="switchForm()">Register here</button>
+        </p>
+      </div>
+
+      <p class="message">{{ message }}</p>
+    </div>
+  </section>
+</div>
+
+<div *ngIf="view === 'auth' && !isLogin" class="um-manage-wrap">
+  <!-- Sign Up screen: show User Management table + CRUD directly -->
+  <ng-container *ngComponentOutlet="userManagementCmp"></ng-container>
+</div>
