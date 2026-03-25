@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "Act5_Dashboard": {
+    "Activity6": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -64,10 +64,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Act5_Dashboard:build:production"
+              "buildTarget": "Activity6:build:production"
             },
             "development": {
-              "buildTarget": "Act5_Dashboard:build:development"
+              "buildTarget": "Activity6:build:development"
             }
           },
           "defaultConfiguration": "development"
